@@ -34,6 +34,9 @@ xcrun swiftc -target arm64-apple-ios16.0 -sdk "$SDK" -emit-library -module-name 
   -Xfrontend -disable-implicit-string-processing-module-import \
   -enable-experimental-feature Macros -enable-experimental-feature ExtensionMacros \
   -Xfrontend -define-availability -Xfrontend "SwiftStdlib 5.9:macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, visionOS 1.0" \
+  -Xfrontend -define-availability -Xfrontend "SwiftStdlib 6.0:macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, visionOS 1.0" \
+  -Xfrontend -define-availability -Xfrontend "SwiftStdlib 6.1:macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, visionOS 1.0" \
+  -Xfrontend -define-availability -Xfrontend "SwiftStdlib 6.2:macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, visionOS 1.0" \
   -Xlinker -install_name -Xlinker @rpath/libswiftObservation.dylib \
   "$SRC/Locking.swift" "$SRC/Observable.swift" "$SRC/ObservationRegistrar.swift" "$SRC/ObservationTracking.swift" "$SRC/ThreadLocal.swift" out/obs_support.o \
   -o out/libswiftObservation.dylib
