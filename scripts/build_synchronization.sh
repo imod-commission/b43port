@@ -21,11 +21,7 @@ xcrun swiftc -target arm64-apple-ios16.0 -sdk "$SDK" -emit-library -module-name 
   -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly -enable-experimental-feature Extern -enable-experimental-feature AllowUnsafeAttribute \
   "${AVAIL[@]}" \
   -Xlinker -install_name -Xlinker @rpath/libswiftSynchronization.dylib \
-  $S/Atomics/Atomic.swift $S/Atomics/AtomicBool.swift $S/Atomics/AtomicFloats.swift $S/Atomics/AtomicLazyReference.swift \
-  $S/Atomics/AtomicMemoryOrderings.swift $S/Atomics/AtomicOptional.swift $S/Atomics/AtomicPointers.swift \
-  $S/Atomics/AtomicRepresentable.swift $S/Atomics/WordPair.swift $S/Cell.swift \
-  $S/Mutex/DarwinImpl.swift $S/Mutex/Mutex.swift \
-  out/gen/AtomicIntegers.swift out/gen/AtomicStorage.swift \
+  $S/Cell.swift $S/Mutex/DarwinImpl.swift $S/Mutex/Mutex.swift \
   -o out/libswiftSynchronization.dylib
 
 nm -gU out/libswiftSynchronization.dylib > out/exports.txt
