@@ -1,0 +1,21 @@
+name: reflect
+on:
+  workflow_dispatch: {}
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers; xcodebuild -version | head -1
+      - run: |
+          swiftc -O reflect/main.swift -o reflect_bin 2>&1 | tail -20
+          ./reflect_bin 2>&1 | tee reflect_out.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reflect-${{ matrix.os }}
+          path: reflect_out.txt
