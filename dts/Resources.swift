@@ -32,22 +32,41 @@ public struct ImageResource: Hashable, Sendable {
         hasher.combine(bundle)
     }
 }
-#if canImport(UIKit)
-import UIKit
+import ObjectiveC
 
 // Bodies for UIKit's iOS 17 resource initializers (entry points are in stubs.s).
-// The initializer consumes its ColorResource/ImageResource argument, so take ownership with move().
+// UIKit itself imports DeveloperToolsSupport, so UIKit is reached through the ObjC runtime.
+// The initializer consumes its resource argument, so take ownership with move().
+private typealias NamedFn = @convention(c) (AnyClass, Selector, NSString, Bundle, AnyObject?) -> Unmanaged<AnyObject>?
+private typealias PlainFn = @convention(c) (AnyClass, Selector) -> Unmanaged<AnyObject>?
+
+private func b43Named(_ clsName: String, _ selName: String, _ fallbackSel: String, _ name: String, _ bundle: Bundle) -> UnsafeMutableRawPointer? {
+    guard let cls = NSClassFromString(clsName) else { return nil }
+    var obj: AnyObject? = nil
+    let sel = NSSelectorFromString(selName)
+    if let m = class_getClassMethod(cls, sel) {
+        let f = unsafeBitCast(method_getImplementation(m), to: NamedFn.self)
+        obj = f(cls, sel, name as NSString, bundle, nil)?.takeUnretainedValue()
+    }
+    if obj == nil {
+        let fs = NSSelectorFromString(fallbackSel)
+        if let m = class_getClassMethod(cls, fs) {
+            let f = unsafeBitCast(method_getImplementation(m), to: PlainFn.self)
+            obj = f(cls, fs)?.takeUnretainedValue()
+        }
+    }
+    guard let o = obj else { return nil }
+    return Unmanaged.passRetained(o).toOpaque()
+}
+
 @_cdecl("b43_uicolor_resource")
-public func b43UIColorResource(_ p: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+public func b43UIColorResource(_ p: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer? {
     let r = p.assumingMemoryBound(to: ColorResource.self).move()
-    let c = UIColor(named: r.name, in: r.bundle, compatibleWith: nil) ?? UIColor.clear
-    return Unmanaged.passRetained(c).toOpaque()
+    return b43Named("UIColor", "colorNamed:inBundle:compatibleWithTraitCollection:", "clearColor", r.name, r.bundle)
 }
 
 @_cdecl("b43_uiimage_resource")
-public func b43UIImageResource(_ p: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+public func b43UIImageResource(_ p: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer? {
     let r = p.assumingMemoryBound(to: ImageResource.self).move()
-    let i = UIImage(named: r.name, in: r.bundle, compatibleWith: nil) ?? UIImage()
-    return Unmanaged.passRetained(i).toOpaque()
+    return b43Named("UIImage", "imageNamed:inBundle:compatibleWithTraitCollection:", "new", r.name, r.bundle)
 }
-#endif
