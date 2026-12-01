@@ -1,0 +1,9 @@
+name: show
+on:
+  workflow_dispatch: {}
+jobs:
+  show:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/show_src.sh
