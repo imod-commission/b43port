@@ -1,0 +1,9 @@
+name: ldidtest
+on:
+  workflow_dispatch: {}
+jobs:
+  t:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ldid_test.sh
