@@ -1,0 +1,14 @@
+﻿name: diag
+on:
+  workflow_dispatch: {}
+jobs:
+  diag:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain and SDK facts
+        run: bash scripts/diag.sh | tee diag.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: diag.txt
