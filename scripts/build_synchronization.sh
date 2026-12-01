@@ -18,7 +18,7 @@ xcrun swiftc -target arm64-apple-ios16.0 -sdk "$SDK" -emit-library -module-name 
   -parse-as-library -enable-library-evolution -O \
   -Xfrontend -disable-implicit-string-processing-module-import \
   -enable-builtin-module \
-  -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly -enable-experimental-feature Extern \
+  -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly -enable-experimental-feature Extern -enable-experimental-feature AllowUnsafeAttribute \
   "${AVAIL[@]}" \
   -Xlinker -install_name -Xlinker @rpath/libswiftSynchronization.dylib \
   $S/Atomics/Atomic.swift $S/Atomics/AtomicBool.swift $S/Atomics/AtomicFloats.swift $S/Atomics/AtomicLazyReference.swift \
