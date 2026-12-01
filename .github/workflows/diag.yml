@@ -1,4 +1,4 @@
-﻿name: diag
+name: diag
 on:
   workflow_dispatch: {}
 jobs:

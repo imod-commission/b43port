@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 set -x
 ls /Applications | grep -i xcode || true
 xcodebuild -version || true
