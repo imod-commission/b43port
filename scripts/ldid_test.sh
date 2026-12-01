@@ -1,10 +1,10 @@
 #!/bin/bash
 set -x
 brew install ldid >/dev/null 2>&1 || true
-ldid --version 2>&1 | head -2 || true
+mkdir -p signed
 cd ldidtest
-for f in *.dylib; do
-  cp "$f" "t_$f"
-  ldid -S "t_$f"; echo "ldid -S $f exit=$?"
-  codesign -dv "t_$f" 2>&1 | head -3
+for f in libswiftObservation.dylib libswiftSynchronization.dylib libB43DeveloperToolsSupport.dylib; do
+  cp "$f" "../signed/$f"
+  ldid -S "../signed/$f"; echo "ldid -S $f exit=$?"
+  codesign -dv "../signed/$f" 2>&1 | head -2
 done

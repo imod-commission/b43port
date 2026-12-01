@@ -7,3 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/ldid_test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed
+          path: signed/*
