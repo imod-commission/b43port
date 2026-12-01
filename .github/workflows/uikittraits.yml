@@ -1,0 +1,14 @@
+name: uikittraits
+on:
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build_uikittraits.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uikittraits
+          path: out/*.*
