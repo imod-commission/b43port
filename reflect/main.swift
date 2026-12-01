@@ -42,6 +42,9 @@ func enumCases(_ mangled: String) {
     _openExistential(t, do: run)
 }
 
+let forceLoad = State<Int>(initialValue: 0); print("SwiftUI loaded:", type(of: forceLoad))
 describe("7SwiftUI9LazyStateVySiG")
+describe("7SwiftUI9LazyStateVySbG")
+describe("7SwiftUI4TextV")
 enumCases("7SwiftUI9LazyStateV7StorageOySi_G")
 describe("7SwiftUI5StateVySiG")
